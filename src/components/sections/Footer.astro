@@ -1,0 +1,89 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer>
+  <div class="container footer">
+    <a href="/" class="logo">
+      RLXA<span>.</span>
+    </a>
+
+    <div class="links">
+      <a href="">GitHub</a>
+      <a href="">LinkedIn</a>
+      <a href="">Email</a>
+    </div>
+
+    <p>
+      © {currentYear} Rexx Alfaro
+    </p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    padding: 2rem 0;
+
+    margin-top: 5rem;
+
+    border-top: 1px solid var(--border);
+  }
+
+  .footer {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+  }
+
+  .footer p {
+    font-size: 0.85rem;
+  }
+
+  .logo {
+    font-size: 1.4rem;
+
+    font-weight: 700;
+
+    letter-spacing: -0.04em;
+  }
+
+  .logo span {
+    color: var(--accent);
+  }
+
+  .brand p {
+    margin-top: 0.75rem;
+
+    max-width: 350px;
+
+    font-size: 0.95rem;
+  }
+
+  .links {
+    display: flex;
+
+    gap: 2rem;
+  }
+
+  .links a {
+    color: var(--text-secondary);
+
+    font-size: 0.95rem;
+  }
+
+  .links a:hover {
+    color: var(--accent);
+  }
+
+  .copyright {
+    padding-top: 2rem;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--text-secondary);
+
+    font-size: 0.85rem;
+  }
+</style>

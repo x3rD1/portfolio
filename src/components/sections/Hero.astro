@@ -1,0 +1,125 @@
+<section id="hero">
+  <div class="container-narrow hero">
+    <div class="status">
+      <span class="status-dot"></span>
+      <span>Available for Opportunities</span>
+    </div>
+
+    <span class="eyebrow">Hello, I'm</span>
+
+    <h1>Rexx Alfaro</h1>
+
+    <h2>Junior Full-Stack Developer</h2>
+
+    <p>
+      I build responsive, full-stack web applications with React, Node.js,
+      Express, TypeScript, and PostgreSQL. I enjoy solving real-world problems
+      by building software that's fast, intuitive, and reliable.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary"> View Projects </a>
+
+      <a href="/resume.pdf" target="_blank" class="btn-secondary"> Resume </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  #hero {
+    display: flex;
+    align-items: center;
+
+    min-height: calc(100vh - 80px);
+
+    padding: 5rem 0;
+  }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    width: fit-content;
+
+    margin-bottom: 2rem;
+
+    padding: 0.5rem 0.9rem;
+
+    border: 1px solid var(--border);
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, 0.03);
+
+    color: var(--text-secondary);
+
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+
+    background: #22c55e;
+
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.4);
+  }
+
+  .eyebrow {
+    color: var(--accent);
+
+    font-size: 0.95rem;
+
+    font-weight: 600;
+
+    margin-bottom: -0.25rem;
+
+    letter-spacing: 0.08em;
+
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    font-size: clamp(4rem, 8vw, 6rem);
+
+    font-weight: 800;
+
+    letter-spacing: -0.05em;
+  }
+
+  .hero h2 {
+    margin-top: 1rem;
+
+    font-size: clamp(1.5rem, 3vw, 2rem);
+
+    font-weight: 500;
+
+    color: var(--text-secondary);
+  }
+
+  .hero p {
+    max-width: 700px;
+
+    margin-top: 2rem;
+
+    font-size: 1.125rem;
+
+    line-height: 1.9;
+  }
+
+  .hero-actions {
+    display: flex;
+
+    gap: 1rem;
+
+    margin-top: 3rem;
+  }
+</style>

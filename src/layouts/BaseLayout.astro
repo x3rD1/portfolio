@@ -1,0 +1,175 @@
+---
+import "@fontsource-variable/inter";
+import NavBar from "../components/NavigationBar.astro";
+const { title } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <NavBar />
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  *,
+  *::before,
+  *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --bg: #020617;
+
+    --surface: #0f172a;
+    --surface-hover: #172554;
+
+    --text: #f8fafc;
+    --text-secondary: #94a3b8;
+
+    --accent: #38bdf8;
+
+    --border: rgba(255, 255, 255, 0.08);
+
+    --radius: 18px;
+
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+
+    --container-wide: 1500px;
+    --container: 1100px;
+    --container-narrow: 850px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+
+    font-family: "Inter Variable", "Inter", system-ui, sans-serif;
+
+    color: var(--text);
+
+    background:
+      radial-gradient(circle at top, rgba(56, 189, 248, 0.08), transparent 35%),
+      linear-gradient(180deg, #0f172a 0%, #020617 100%);
+
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--text);
+    line-height: 1.1;
+    font-weight: 700;
+  }
+
+  p {
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0.9rem 1.6rem;
+
+    border-radius: 999px;
+
+    font-weight: 600;
+
+    transition: all 0.2s ease;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+
+    box-shadow: 0 10px 30px rgba(56, 189, 248, 0.25);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .btn-secondary:hover {
+    background: var(--surface);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+  }
+
+  .container-wide {
+    width: min(var(--container-wide), calc(100% - 3rem));
+    margin-inline: auto;
+  }
+
+  .container {
+    width: min(var(--container), calc(100% - 3rem));
+    margin-inline: auto;
+  }
+
+  .container-narrow {
+    width: min(var(--container-narrow), calc(100% - 3rem));
+    margin-inline: auto;
+  }
+
+  /* Firefox */
+  html {
+    scrollbar-width: none;
+    scrollbar-color: #334155 transparent;
+  }
+
+  /* Chrome / Edge */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--accent);
+  }
+</style>

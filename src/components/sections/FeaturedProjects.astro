@@ -1,0 +1,107 @@
+---
+import ProjectCard from "../ProjectCard.astro";
+---
+
+<section id="projects">
+  <div class="container">
+    <div class="section-heading">
+      <span>Portfolio</span>
+
+      <h2>Featured Projects</h2>
+
+      <p>
+        A selection of projects that showcase my experience designing,
+        developing, and deploying modern full-stack web applications.
+      </p>
+    </div>
+
+    <div class="projects">
+      <ProjectCard
+        image="/images/SketchPals.png"
+        title="SketchPals"
+        description="A collaborative whiteboard application supporting real-time drawing, authentication, autosave, canvas sharing, and persistent storage."
+        features={[
+          "Real-time collaboration",
+          "Google OAuth authentication",
+          "Autosave with operation batching",
+          "Undo / Redo history",
+          "Zoom, pan, and selection tools",
+        ]}
+        tech={[
+          "React",
+          "TypeScript",
+          "Node.js",
+          "Express",
+          "Socket.IO",
+          "PostgreSQL",
+          "Prisma",
+          "Docker",
+          "GitHub Actions",
+        ]}
+        github="http://github.com/x3rD1/SketchPals"
+        demo="http://sketchpals.uk"
+      />
+
+      <ProjectCard
+        image="/images/Memeo.png"
+        title="Memeo"
+        description="A social media clone platform where users can share memes, interact through comments and likes, and follow other users."
+        features={[
+          "Media uploads",
+          "Comments and likes",
+          "Follow system",
+          "Infinite scrolling",
+          "Authentication",
+        ]}
+        tech={[
+          "React",
+          "TypeScript",
+          "Node.js",
+          "Express",
+          "PostgreSQL",
+          "Prisma",
+        ]}
+        github="http://github.com/x3rD1/odin-book"
+        demo="https://memeo.meme"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  #projects {
+    padding: 9rem 0;
+  }
+
+  .section-heading {
+    margin-bottom: 4rem;
+  }
+
+  .section-heading span {
+    color: var(--accent);
+
+    text-transform: uppercase;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    letter-spacing: 0.08em;
+  }
+
+  .section-heading h2 {
+    margin: 0.75rem 0 1rem;
+
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .section-heading p {
+    max-width: 700px;
+  }
+
+  .projects {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+</style>

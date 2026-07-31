@@ -1,0 +1,110 @@
+<section id="about">
+  <div class="container-narrow">
+    <div class="section-heading">
+      <span>About</span>
+
+      <h2>About Me</h2>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I enjoy building web application that solves real problems. My focus
+          is creating reliable full-stack applications by understanding both the
+          user experience and the systems behind them.
+        </p>
+
+        <p>
+          I've built web applications involving authentication, real-time
+          communication, database design, and API development. Through these
+          projects, I've developed a strong interest in system design, creating
+          maintainable web applications and understanding how different parts of
+          an application work together.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <h3>Currently</h3>
+
+        <p>
+          Building a collaborative canvas application with real-time features,
+          authentication, and persistent storage.
+        </p>
+
+        <h3>Learning</h3>
+
+        <p>
+          Docker, deployment workflows, and improving software architecture.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  #about {
+    padding: 9rem 0;
+  }
+
+  .section-heading {
+    margin-bottom: 3rem;
+  }
+
+  .section-heading span {
+    color: var(--accent);
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.08em;
+  }
+
+  .section-heading h2 {
+    margin-top: 0.75rem;
+
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    place-items: center;
+
+    gap: 3rem;
+  }
+
+  .about-text {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 1.5rem;
+  }
+
+  .about-text p {
+    font-size: 1.1rem;
+  }
+
+  .about-card {
+    padding: 2rem;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+  }
+
+  .about-card h3 {
+    margin-bottom: 0.75rem;
+
+    font-size: 1.2rem;
+  }
+
+  .about-card p {
+    margin-bottom: 2rem;
+  }
+</style>
