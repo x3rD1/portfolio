@@ -4,16 +4,23 @@
       RLXA<span>.</span>
     </a>
 
-    <nav>
+    <button class="menu-button" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav class="nav-links">
       <a href="#projects">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
-
-      <a href="/resume.pdf" class="resume"> Resume </a>
+      <a href="/resume.pdf" class="resume">Resume</a>
     </nav>
   </div>
 </header>
+
+<div class="overlay"></div>
 
 <style>
   header {
@@ -22,7 +29,6 @@
     z-index: 1000;
 
     backdrop-filter: blur(10px);
-
     background: rgba(2, 6, 23, 0.65);
 
     border-bottom: 1px solid var(--border);
@@ -32,8 +38,8 @@
     height: 80px;
 
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
   }
 
   .logo {
@@ -46,49 +52,13 @@
     color: var(--accent);
   }
 
-  nav {
+  .nav-links {
     display: flex;
     align-items: center;
     gap: 2rem;
   }
 
-  nav > a:not(.resume) {
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-    font-weight: 500;
-
-    position: relative;
-  }
-
-  nav > a:not(.resume):hover {
-    color: var(--text);
-  }
-
-  nav > a:not(.resume)::after {
-    content: "";
-
-    position: absolute;
-    left: 0;
-    bottom: -6px;
-
-    width: 100%;
-    height: 2px;
-
-    background: var(--accent);
-
-    transform: scaleX(0);
-    transform-origin: left;
-
-    transition: transform 0.2s ease;
-  }
-
-  nav > a:not(.resume):hover::after {
-    transform: scaleX(1);
-  }
-
   .resume {
-    margin-left: 0.5rem;
-
     padding: 0.8rem 1.25rem;
 
     border-radius: 999px;
@@ -100,9 +70,197 @@
     font-weight: 600;
   }
 
-  .resume:hover {
-    transform: translateY(-2px);
+  .menu-button {
+    display: none;
+  }
 
-    box-shadow: 0 8px 24px rgba(56, 189, 248, 0.3);
+  .overlay {
+    display: none;
   }
 </style>
+
+<style>
+  @media (max-width: 768px) {
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+    .navbar {
+      height: 70px;
+    }
+
+    .menu-button {
+      display: flex;
+
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      gap: 5px;
+
+      width: 42px;
+      height: 42px;
+
+      border-radius: 10px;
+
+      border: 1px solid var(--border);
+
+      background: transparent;
+
+      cursor: pointer;
+
+      position: relative;
+      z-index: 1003;
+    }
+
+    .menu-button span {
+      width: 18px;
+
+      height: 2px;
+
+      background: var(--text);
+
+      transition: 0.25s;
+    }
+
+    .menu-button.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-button.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .menu-button.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .nav-links {
+      position: fixed;
+
+      top: 70px;
+
+      right: 0;
+
+      width: 80%;
+
+      max-width: 320px;
+
+      height: calc(100vh - 70px);
+
+      display: flex;
+
+      flex-direction: column;
+      align-items: flex-start;
+
+      gap: 2rem;
+
+      padding: 2rem;
+
+      background: var(--surface);
+
+      transform: translateX(100%);
+
+      transition: 0.3s ease;
+
+      z-index: 1002;
+
+      overscroll-behavior: contain;
+    }
+
+    .nav-links.open {
+      transform: translateX(0);
+    }
+
+    .nav-links a {
+      font-size: 1.1rem;
+    }
+
+    .resume {
+      width: 100%;
+
+      text-align: center;
+    }
+
+    .overlay {
+      display: block;
+
+      position: fixed;
+      inset: 0;
+
+      background: rgba(0, 0, 0, 0.55);
+
+      opacity: 0;
+
+      pointer-events: none;
+
+      z-index: 999;
+
+      transition: 0.3s;
+
+      overscroll-behavior: none;
+    }
+
+    .overlay.open {
+      opacity: 1;
+
+      pointer-events: auto;
+    }
+  }
+</style>
+
+<script>
+  const button = document.querySelector(".menu-button");
+  const menu = document.querySelector(".nav-links");
+  const overlay = document.querySelector(".overlay");
+
+  let scrollY = 0;
+
+  function toggleMenu() {
+    const open = button?.classList.toggle("open");
+    button?.setAttribute("aria-expanded", String(open));
+
+    menu?.classList.toggle("open", open);
+    overlay?.classList.toggle("open", open);
+
+    if (open) {
+      scrollY = window.scrollY;
+      // Lock scroll
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+      document.body.style.touchAction = "none";
+    } else {
+      closeMenu();
+    }
+  }
+
+  function closeMenu() {
+    button?.classList.remove("open");
+    button?.setAttribute("aria-expanded", "false");
+
+    menu?.classList.remove("open");
+    overlay?.classList.remove("open");
+
+    // Unlock scroll
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
+    document.body.style.touchAction = "";
+    window.scrollTo(0, scrollY);
+  }
+
+  button?.addEventListener("click", toggleMenu);
+  overlay?.addEventListener("click", closeMenu);
+
+  menu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && button?.classList.contains("open")) {
+      closeMenu();
+    }
+  });
+</script>

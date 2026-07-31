@@ -176,7 +176,7 @@ const { image, title, description, features, tech, github, demo } = Astro.props;
   }
 
   .features li::before {
-    content: "✓ ";
+    content: "✓";
 
     color: var(--accent);
 
@@ -203,6 +203,19 @@ const { image, title, description, features, tech, github, demo } = Astro.props;
     background: rgba(255, 255, 255, 0.05);
 
     font-size: 0.9rem;
+
+    transition:
+      background 0.2s ease,
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .tech span:hover {
+    background: rgba(56, 189, 248, 0.12);
+
+    color: var(--text);
+
+    transform: translateY(-2px);
   }
 
   .actions {
@@ -211,5 +224,43 @@ const { image, title, description, features, tech, github, demo } = Astro.props;
     gap: 1rem;
 
     margin-top: auto;
+  }
+</style>
+
+<style>
+  @media (max-width: 768px) {
+    .card {
+      grid-template-columns: 1fr;
+
+      gap: 2rem;
+
+      padding: 1.5rem;
+    }
+
+    .content h3 {
+      font-size: 1.75rem;
+    }
+
+    .description {
+      margin-bottom: 1.5rem;
+    }
+
+    .features {
+      margin-bottom: 1.5rem;
+    }
+
+    .tech {
+      margin-bottom: 1.5rem;
+    }
+
+    .actions {
+      flex-direction: column;
+    }
+
+    .actions a {
+      width: 100%;
+
+      text-align: center;
+    }
   }
 </style>

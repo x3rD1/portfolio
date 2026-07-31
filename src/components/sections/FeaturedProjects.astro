@@ -70,7 +70,7 @@ import ProjectCard from "../ProjectCard.astro";
 
 <style>
   #projects {
-    padding: 9rem 0;
+    padding: var(--section-padding) 0;
   }
 
   .section-heading {
@@ -82,7 +82,7 @@ import ProjectCard from "../ProjectCard.astro";
 
     text-transform: uppercase;
 
-    font-size: 0.85rem;
+    font-size: var(--span);
 
     font-weight: 600;
 
@@ -92,7 +92,7 @@ import ProjectCard from "../ProjectCard.astro";
   .section-heading h2 {
     margin: 0.75rem 0 1rem;
 
-    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-size: var(--h2);
   }
 
   .section-heading p {

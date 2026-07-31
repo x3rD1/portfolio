@@ -1,5 +1,5 @@
 <section id="hero">
-  <div class="container-narrow hero">
+  <div class="container hero">
     <div class="status">
       <span class="status-dot"></span>
       <span>Available for Opportunities</span>
@@ -30,9 +30,7 @@
     display: flex;
     align-items: center;
 
-    min-height: calc(100vh - 80px);
-
-    padding: 5rem 0;
+    min-height: calc(100vh - 170px);
   }
 
   .hero {
@@ -58,7 +56,7 @@
 
     color: var(--text-secondary);
 
-    font-size: 0.9rem;
+    font-size: calc(var(--span) + 0.05rem);
     font-weight: 500;
   }
 
@@ -76,7 +74,7 @@
   .eyebrow {
     color: var(--accent);
 
-    font-size: 0.95rem;
+    font-size: calc(var(--span) + 0.1rem);
 
     font-weight: 600;
 
@@ -88,7 +86,7 @@
   }
 
   .hero h1 {
-    font-size: clamp(4rem, 8vw, 6rem);
+    font-size: var(--h1);
 
     font-weight: 800;
 
@@ -98,7 +96,7 @@
   .hero h2 {
     margin-top: 1rem;
 
-    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-size: var(--h2-medium);
 
     font-weight: 500;
 
@@ -110,7 +108,7 @@
 
     margin-top: 2rem;
 
-    font-size: 1.125rem;
+    font-size: var(--p);
 
     line-height: 1.9;
   }
@@ -121,5 +119,62 @@
     gap: 1rem;
 
     margin-top: 3rem;
+  }
+</style>
+
+<style>
+  @media (max-width: 768px) {
+    #hero {
+      min-height: auto;
+
+      padding: 9rem 0 4rem;
+    }
+
+    .status {
+      margin-bottom: 1.5rem;
+
+      padding: 0.45rem 0.8rem;
+
+      font-size: var(--span);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+    }
+
+    .eyebrow {
+      margin-bottom: 0.25rem;
+
+      font-size: var(--span);
+
+      letter-spacing: 0.06em;
+    }
+
+    .hero h2 {
+      margin-top: 0.75rem;
+    }
+
+    .hero p {
+      max-width: 100%;
+
+      margin-top: 1.5rem;
+
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      flex-direction: column;
+
+      width: 100%;
+
+      margin-top: 2rem;
+    }
+
+    .hero-actions a {
+      width: 100%;
+
+      text-align: center;
+    }
   }
 </style>

@@ -26,7 +26,7 @@
 
 <style>
   #contact {
-    padding: 9rem 0;
+    padding: var(--section-padding) 0;
   }
 
   .contact-card {
@@ -39,12 +39,22 @@
     background: var(--surface);
 
     border: 1px solid var(--border);
+
+    transition: 0.2s ease-in-out;
+  }
+
+  .contact-card:hover {
+    border-color: var(--accent);
+
+    transform: translateY(-2px);
+
+    box-shadow: var(--shadow);
   }
 
   .contact-card > span {
     color: var(--accent);
 
-    font-size: 0.85rem;
+    font-size: var(--span);
 
     font-weight: 600;
 
@@ -53,16 +63,14 @@
     letter-spacing: 0.08em;
   }
 
-  .contact-card h2 {
-    margin-top: 1rem;
-
-    font-size: clamp(2rem, 4vw, 3rem);
-  }
-
   .contact-card p {
     max-width: 650px;
 
     margin: 1.5rem auto 2.5rem;
+  }
+
+  .contact-card > a {
+    min-width: 160px;
   }
 
   .socials {
@@ -83,5 +91,25 @@
 
   .socials a:hover {
     color: var(--accent);
+  }
+</style>
+
+<style>
+  @media (max-width: 768px) {
+    .contact-card {
+      padding: 3rem 1.5rem;
+    }
+
+    .contact-card p {
+      margin: 1.25rem auto 2rem;
+
+      max-width: 100%;
+    }
+
+    .socials {
+      gap: 1.25rem;
+
+      flex-wrap: wrap;
+    }
   }
 </style>

@@ -45,6 +45,16 @@ const { title } = Astro.props;
     --container-wide: 1500px;
     --container: 1100px;
     --container-narrow: 850px;
+
+    --section-padding: 9rem;
+
+    --h1: clamp(4rem, 8vw, 6rem);
+    --h2: clamp(2.5rem, 5vw, 3.5rem);
+    --h2-medium: clamp(1.5rem, 3vw, 2rem);
+    --h3: 1.25rem;
+
+    --p: 1rem;
+    --span: 0.85rem;
   }
 
   html {
@@ -95,6 +105,10 @@ const { title } = Astro.props;
   p {
     color: var(--text-secondary);
     line-height: 1.8;
+  }
+
+  span {
+    user-select: none;
   }
 
   .btn-primary,
@@ -171,5 +185,55 @@ const { title } = Astro.props;
 
   ::-webkit-scrollbar-thumb:hover {
     background: var(--accent);
+  }
+</style>
+
+<style is:global>
+  @media (max-width: 768px) {
+    :root {
+      --section-padding: 5rem;
+
+      --h1: clamp(2.5rem, 10vw, 3.5rem);
+      --h2: clamp(2rem, 8vw, 2.5rem);
+      --h2-medium: 1.25rem;
+      --h3: 1.125rem;
+
+      --p: 1rem;
+      --span: 0.8rem;
+    }
+
+    html {
+      overflow-x: hidden;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+    }
+
+    h2 {
+      font-size: 2rem;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+    }
+
+    p {
+      font-size: 1rem;
+    }
+
+    .container-wide {
+      width: min(var(--container-wide), calc(100% - 2rem));
+    }
+    .container {
+      width: min(var(--container), calc(100% - 2rem));
+    }
+    .container-narrow {
+      width: min(var(--container-narrow), calc(100% - 2rem));
+    }
   }
 </style>

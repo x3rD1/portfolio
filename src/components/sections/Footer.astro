@@ -14,19 +14,19 @@ const currentYear = new Date().getFullYear();
       <a href="">Email</a>
     </div>
 
-    <p>
+    <span>
       © {currentYear} Rexx Alfaro
-    </p>
+    </span>
   </div>
 </footer>
 
 <style>
   footer {
-    padding: 2rem 0;
-
     margin-top: 5rem;
 
     border-top: 1px solid var(--border);
+
+    background: rgba(255, 255, 255, 0.015);
   }
 
   .footer {
@@ -35,10 +35,10 @@ const currentYear = new Date().getFullYear();
     justify-content: space-between;
 
     align-items: center;
-  }
 
-  .footer p {
-    font-size: 0.85rem;
+    gap: 2rem;
+
+    min-height: 90px;
   }
 
   .logo {
@@ -53,14 +53,6 @@ const currentYear = new Date().getFullYear();
     color: var(--accent);
   }
 
-  .brand p {
-    margin-top: 0.75rem;
-
-    max-width: 350px;
-
-    font-size: 0.95rem;
-  }
-
   .links {
     display: flex;
 
@@ -70,20 +62,44 @@ const currentYear = new Date().getFullYear();
   .links a {
     color: var(--text-secondary);
 
-    font-size: 0.95rem;
+    transition:
+      color 0.2s ease,
+      transform 0.2s ease;
   }
 
   .links a:hover {
     color: var(--accent);
+
+    transform: translateY(-2px);
   }
 
-  .copyright {
-    padding-top: 2rem;
-
-    border-top: 1px solid var(--border);
-
+  .footer span {
     color: var(--text-secondary);
 
-    font-size: 0.85rem;
+    font-size: 0.9rem;
+  }
+</style>
+
+<style>
+  @media (max-width: 768px) {
+    .footer {
+      flex-direction: column;
+
+      justify-content: center;
+
+      text-align: center;
+
+      gap: 1rem;
+
+      padding: 2rem 0;
+    }
+
+    .links {
+      gap: 1.5rem;
+
+      flex-wrap: wrap;
+
+      justify-content: center;
+    }
   }
 </style>

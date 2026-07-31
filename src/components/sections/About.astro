@@ -43,7 +43,7 @@
 
 <style>
   #about {
-    padding: 9rem 0;
+    padding: var(--section-padding) 0;
   }
 
   .section-heading {
@@ -53,7 +53,7 @@
   .section-heading span {
     color: var(--accent);
 
-    font-size: 0.85rem;
+    font-size: var(--span);
 
     font-weight: 600;
 
@@ -65,7 +65,7 @@
   .section-heading h2 {
     margin-top: 0.75rem;
 
-    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-size: var(--h2);
   }
 
   .about-grid {
@@ -85,7 +85,7 @@
   }
 
   .about-text p {
-    font-size: 1.1rem;
+    font-size: var(--p);
   }
 
   .about-card {
@@ -96,15 +96,57 @@
     border: 1px solid var(--border);
 
     border-radius: var(--radius);
+
+    transition: 0.2s ease-in-out;
+  }
+
+  .about-card:hover {
+    border-color: var(--accent);
+
+    box-shadow: var(--shadow);
   }
 
   .about-card h3 {
     margin-bottom: 0.75rem;
 
-    font-size: 1.2rem;
+    font-size: var(--h3);
   }
 
   .about-card p {
     margin-bottom: 2rem;
+  }
+</style>
+
+<style>
+  @media (max-width: 768px) {
+    .section-heading {
+      margin-bottom: 2.5rem;
+    }
+
+    .about-grid {
+      grid-template-columns: 1fr;
+
+      gap: 2rem;
+
+      align-items: start;
+    }
+
+    .about-text p {
+      font-size: var(--p);
+    }
+
+    .about-card {
+      width: 100%;
+
+      padding: 1.5rem;
+    }
+
+    .about-card h3:not(:first-child) {
+      margin-top: 1.75rem;
+    }
+
+    .about-card p:last-child {
+      margin-bottom: 0;
+    }
   }
 </style>
